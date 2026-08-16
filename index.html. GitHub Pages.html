@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indira Mendiondo Afá — Hydraulic &amp; Hydrodynamic Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F7F6;
+    --surface:#FFFFFF;
+    --line:#D9E3E1;
+    --ink:#0F2426;
+    --ink-soft:#4C6663;
+    --ink-faint:#7C928F;
+    --primary:#0E5C63;
+    --primary-dark:#0A3F45;
+    --primary-light:#1C8C86;
+    --accent:#D9903F;
+    --accent-soft:#F3E1C6;
+    --coral:#C9603D;
+    --radius:2px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+  }
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk', sans-serif;
+    margin:0;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 32px;}
+  ::selection{background:var(--accent-soft); color:var(--primary-dark);}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--primary-light);
+    outline-offset:3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(244,247,246,0.9);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px; max-width:var(--maxw); margin:0 auto;
+  }
+  .nav-mark{
+    font-family:'Space Grotesk'; font-weight:600; font-size:1.02rem;
+    display:flex; align-items:center; gap:10px;
+  }
+  .nav-mark svg{width:22px; height:22px; flex-shrink:0;}
+  .nav-links{display:flex; gap:28px; list-style:none; margin:0; padding:0;}
+  .nav-links a{
+    font-size:0.85rem; text-decoration:none; color:var(--ink-soft);
+    font-family:'IBM Plex Mono'; letter-spacing:0.02em;
+    padding-bottom:3px; border-bottom:1px solid transparent;
+    transition:color .15s, border-color .15s;
+  }
+  .nav-links a:hover{color:var(--primary); border-color:var(--primary);}
+  .nav-toggle{display:none;}
+  @media (max-width: 760px){
+    .nav-links{display:none;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    padding:96px 0 84px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-net{
+    position:absolute; inset:0; z-index:0;
+    opacity:0.16; pointer-events:none;
+  }
+  .hero-inner{position:relative; z-index:1;}
+  .eyebrow{
+    font-family:'IBM Plex Mono'; font-size:0.8rem; color:var(--primary);
+    letter-spacing:0.08em; text-transform:uppercase;
+    display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--accent); display:inline-block;}
+  .hero h1{
+    font-size:clamp(2.2rem, 5.4vw, 3.9rem);
+    font-weight:600; max-width:15ch; line-height:1.06;
+  }
+  .hero h1 em{
+    font-style:normal; color:var(--primary);
+  }
+  .hero-sub{
+    max-width:640px; margin-top:24px; font-size:1.08rem; color:var(--ink-soft);
+  }
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:14px 34px; margin-top:38px;
+  }
+  .hero-meta div{font-family:'IBM Plex Mono'; font-size:0.8rem; color:var(--ink-faint);}
+  .hero-meta div b{display:block; color:var(--ink); font-size:0.95rem; font-family:'IBM Plex Sans'; font-weight:600; margin-top:2px;}
+  .hero-cta{margin-top:40px; display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 22px; font-family:'IBM Plex Mono'; font-size:0.85rem;
+    text-decoration:none; border-radius:var(--radius);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{background:var(--primary); color:#fff;}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 8px 18px rgba(14,92,99,0.28);}
+  .btn-ghost{border:1px solid var(--line); color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--primary); color:var(--primary);}
+
+  /* ---------- SECTION shared ---------- */
+  section{padding:88px 0;}
+  .section-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    gap:24px; margin-bottom:48px; border-bottom:1px solid var(--line); padding-bottom:22px;
+  }
+  .section-head .idx{font-family:'IBM Plex Mono'; color:var(--ink-faint); font-size:0.85rem;}
+  .section-head h2{font-size:clamp(1.6rem, 3vw, 2.2rem); font-weight:600;}
+  .section-intro{max-width:680px; color:var(--ink-soft); margin-bottom:44px;}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:64px;
+  }
+  @media (max-width:820px){ .about-grid{grid-template-columns:1fr;} }
+  .about-grid p{color:var(--ink-soft); margin-bottom:18px;}
+  .tool-tags{display:flex; flex-wrap:wrap; gap:9px; margin-top:24px;}
+  .tag{
+    font-family:'IBM Plex Mono'; font-size:0.76rem;
+    border:1px solid var(--line); padding:6px 11px; border-radius:100px;
+    color:var(--primary-dark); background:var(--surface);
+  }
+  .stat-card{
+    border:1px solid var(--line); background:var(--surface); padding:26px;
+    border-radius:var(--radius);
+  }
+  .stat-card + .stat-card{margin-top:16px;}
+  .stat-card .num{font-family:'Space Grotesk'; font-size:2.1rem; font-weight:600; color:var(--primary);}
+  .stat-card .label{font-family:'IBM Plex Mono'; font-size:0.78rem; color:var(--ink-faint); margin-top:4px;}
+
+  /* ---------- PROJECTS ---------- */
+  .project{
+    border:1px solid var(--line); background:var(--surface);
+    border-radius:var(--radius); margin-bottom:28px; overflow:hidden;
+  }
+  .project-head{
+    display:grid; grid-template-columns:auto 1fr auto; gap:22px; align-items:center;
+    padding:28px 30px; cursor:pointer; user-select:none;
+  }
+  @media (max-width:640px){ .project-head{grid-template-columns:1fr auto;} .project-head .proj-spark{display:none;} }
+  .proj-num{font-family:'IBM Plex Mono'; color:var(--ink-faint); font-size:0.85rem;}
+  .proj-title h3{font-size:1.28rem; font-weight:600;}
+  .proj-title .proj-sub{font-family:'IBM Plex Mono'; font-size:0.78rem; color:var(--primary); margin-top:6px; letter-spacing:0.02em;}
+  .proj-spark{width:150px; height:40px;}
+  .proj-toggle{
+    width:34px; height:34px; border-radius:50%; border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    transition:transform .25s ease, background .2s;
+  }
+  .project.open .proj-toggle{transform:rotate(45deg); background:var(--primary); border-color:var(--primary);}
+  .project.open .proj-toggle svg path{stroke:#fff;}
+  .proj-body{
+    max-height:0; overflow:hidden; transition:max-height .35s ease;
+    border-top:1px solid transparent;
+  }
+  .project.open .proj-body{border-top:1px solid var(--line);}
+  .proj-body-inner{padding:28px 30px 32px; display:grid; grid-template-columns:1.3fr 0.9fr; gap:40px;}
+  @media (max-width:760px){ .proj-body-inner{grid-template-columns:1fr;} }
+  .proj-body-inner p{color:var(--ink-soft); margin:0 0 14px;}
+  .proj-body-inner ul{margin:0 0 14px; padding-left:18px; color:var(--ink-soft);}
+  .proj-body-inner li{margin-bottom:7px;}
+  .proj-facts{border-left:1px solid var(--line); padding-left:32px;}
+  @media (max-width:760px){ .proj-facts{border-left:none; padding-left:0; border-top:1px solid var(--line); padding-top:22px;} }
+  .fact{margin-bottom:18px;}
+  .fact .k{font-family:'IBM Plex Mono'; font-size:0.72rem; color:var(--ink-faint); text-transform:uppercase; letter-spacing:0.06em;}
+  .fact .v{font-size:0.95rem; margin-top:4px; color:var(--ink);}
+  .proj-tags{display:flex; flex-wrap:wrap; gap:7px; margin-top:6px;}
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{border-left:1px solid var(--line); margin-left:6px;}
+  .tl-item{position:relative; padding:0 0 44px 32px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:''; position:absolute; left:-5.5px; top:4px;
+    width:10px; height:10px; border-radius:50%;
+    background:var(--surface); border:2px solid var(--primary);
+  }
+  .tl-date{font-family:'IBM Plex Mono'; font-size:0.78rem; color:var(--primary); margin-bottom:6px; letter-spacing:0.03em;}
+  .tl-item h3{font-size:1.15rem; font-weight:600;}
+  .tl-org{font-family:'IBM Plex Mono'; font-size:0.82rem; color:var(--ink-faint); margin-top:3px;}
+  .tl-item ul{margin:14px 0 0; padding-left:18px; color:var(--ink-soft);}
+  .tl-item li{margin-bottom:6px;}
+
+  /* ---------- EDUCATION ---------- */
+  .edu-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  @media (max-width:760px){ .edu-grid{grid-template-columns:1fr;} }
+  .edu-card{border:1px solid var(--line); background:var(--surface); padding:28px; border-radius:var(--radius);}
+  .edu-card .tl-date{margin-bottom:10px;}
+  .edu-card h3{font-size:1.1rem; margin-bottom:4px;}
+  .edu-card .school{font-family:'IBM Plex Mono'; font-size:0.82rem; color:var(--ink-faint); margin-bottom:14px;}
+  .edu-card p{color:var(--ink-soft); font-size:0.94rem; margin:0 0 8px;}
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  @media (max-width:820px){ .skills-grid{grid-template-columns:1fr;} }
+  .skill-card{border:1px solid var(--line); background:var(--surface); padding:26px; border-radius:var(--radius);}
+  .skill-card h4{font-family:'IBM Plex Mono'; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--primary); margin-bottom:16px;}
+  .skill-row{display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px;}
+  .skill-row .name{font-size:0.92rem;}
+  .level{display:flex; gap:4px;}
+  .level i{width:14px; height:5px; background:var(--line); display:block; border-radius:1px;}
+  .level i.on{background:var(--primary);}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact{
+    background:var(--primary-dark); color:#fff; border-radius:var(--radius);
+    padding:64px 56px; position:relative; overflow:hidden;
+  }
+  @media (max-width:640px){ .contact{padding:44px 26px;} }
+  .contact-net{position:absolute; inset:0; opacity:0.14; z-index:0;}
+  .contact-inner{position:relative; z-index:1;}
+  .contact h2{color:#fff; font-size:clamp(1.6rem,3.4vw,2.4rem); max-width:16ch;}
+  .contact p{color:#CFE3E1; max-width:520px; margin-top:16px;}
+  .contact-links{display:flex; flex-wrap:wrap; gap:16px 40px; margin-top:36px;}
+  .contact-links a{
+    font-family:'IBM Plex Mono'; font-size:0.92rem; text-decoration:none;
+    color:#fff; border-bottom:1px solid rgba(255,255,255,0.35); padding-bottom:4px;
+    transition:border-color .15s, opacity .15s;
+  }
+  .contact-links a:hover{border-color:var(--accent); color:var(--accent);}
+  footer{
+    text-align:center; padding:36px 0; color:var(--ink-faint); font-family:'IBM Plex Mono'; font-size:0.78rem;
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-mark">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 5 10.5 5 15a7 7 0 0014 0c0-4.5-7-13-7-13z" stroke="#0E5C63" stroke-width="1.6"/></svg>
+      Indira Mendiondo Afá
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero">
+  <svg class="hero-net" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice">
+    <g stroke="#0E5C63" stroke-width="1.3" fill="none" stroke-linecap="round">
+      <path d="M1150 40 L1040 120 L980 110 M1040 120 L1010 200 L950 230 M1010 200 L960 260 M950 230 L900 300 L860 380 M900 300 L840 330 M860 380 L800 430 M800 430 L740 470"/>
+      <path d="M700 20 L720 90 L780 140 M720 90 L680 150 L700 210 M700 210 L740 260 L800 300 M740 260 L710 320 M800 300 L790 360 L820 420"/>
+      <path d="M300 0 L330 70 L310 130 M330 70 L390 100 L430 160 M430 160 L410 220 L450 270 M410 220 L470 250 M450 270 L500 330 L560 360"/>
+      <path d="M60 60 L120 100 L150 170 M150 170 L120 230 L160 280 M160 280 L220 300 L260 350 M220 300 L210 360"/>
+    </g>
+  </svg>
+  <div class="wrap hero-inner">
+    <div class="eyebrow"><span class="dot"></span>Hydraulic engineer &nbsp;·&nbsp; open to relocation — Netherlands</div>
+    <h1>Modeling water, from mountain <em>basin</em> to city <em>street</em>.</h1>
+    <p class="hero-sub">I build hydrological and hydraulic models that turn rainfall, rivers and storm surge into numbers planners can act on — from catchment-scale discharge to compound flooding in dense urban drainage networks.</p>
+    <div class="hero-meta">
+      <div>Currently<b>MSc, Engineering for Natural Risk Management — Genoa</b></div>
+      <div>Focus<b>Hydrodynamic &amp; flood‑risk modeling</b></div>
+      <div>Based<b>Italy · targeting the Netherlands</b></div>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#projects">View case studies →</a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>About</h2>
+      <span class="idx mono">01 — Profile</span>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>I'm a hydraulic engineer specializing in hydrological and hydraulic modeling for urban and coastal systems — with hands-on experience in urban flooding, stormwater management and climate-change impact assessment.</p>
+        <p>My work sits at the intersection of extreme precipitation, urban drainage networks and open-channel hydraulics: coupling tools like SWMM and Iber 2D to simulate compound flooding, and using QGIS and Python to process terrain and climate data into risk that's usable for planning and design.</p>
+        <p>I'm finishing a master's in Engineering for Natural Risk Management in Genoa, and I'm now looking to bring that background into the Netherlands' hydrodynamic engineering field — where coastal defense, river management and water infrastructure meet at national scale.</p>
+        <div class="tool-tags">
+          <span class="tag">QGIS</span><span class="tag">Python</span><span class="tag">SWMM</span>
+          <span class="tag">Iber 2D</span><span class="tag">MIKE 21</span><span class="tag">MATLAB</span>
+          <span class="tag">DEM Processing</span><span class="tag">Flood Modeling</span><span class="tag">AutoCAD</span>
+        </div>
+      </div>
+      <div>
+        <div class="stat-card"><div class="num">3</div><div class="label">Coupled hydrological–hydraulic case studies</div></div>
+        <div class="stat-card"><div class="num">50–500yr</div><div class="label">Return periods modeled for flood-risk comparison</div></div>
+        <div class="stat-card"><div class="num">3</div><div class="label">Languages — Spanish, English, Italian</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Case studies</h2>
+      <span class="idx mono">02 — Projects</span>
+    </div>
+    <p class="section-intro">Three projects spanning the full chain of flood engineering — from catchment rainfall–runoff, through geomorphic flood-hazard mapping, to coupled 2D–urban drainage simulation of a real hurricane event.</p>
+
+    <!-- Project 1 -->
+    <div class="project open" id="proj-1">
+      <div class="project-head" onclick="toggleProject('proj-1')">
+        <div class="proj-num mono">01</div>
+        <div class="proj-title">
+          <h3>Rainfall-to-Discharge Modeling of the Magra &amp; Fiorino Basins</h3>
+          <div class="proj-sub">DEM hydrology · S‑curve &amp; unit hydrograph · Genoa, Liguria — Dec 2024</div>
+        </div>
+        <svg class="proj-spark" viewBox="0 0 150 40" preserveAspectRatio="none"><path d="M0 34 L15 32 L30 30 L45 26 L60 18 L75 8 L85 4 L95 10 L110 24 L125 32 L150 36" stroke="#0E5C63" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="proj-toggle"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1V13M1 7H13" stroke="#0F2426" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-body-inner">
+          <div>
+            <p>Processed the DEM of the 1,700 km² Magra River catchment in QGIS/SAGA — sink filling, flow direction, flow accumulation and channel-network extraction — to derive corrivation time and the catchment's S-curve.</p>
+            <ul>
+              <li>Built the unit hydrograph and combined it with an Area Reduction Factor–adjusted design storm to produce the discharge hydrograph at the basin outlet.</li>
+              <li>Extended the analysis to the neighboring Fiorino gauge, fitting a Depth-Duration-Frequency (DDF) curve via Gumbel distribution and linear regression on 30+ years of annual maxima.</li>
+              <li>Applied the SCS Curve Number method under dry, average and wet antecedent moisture conditions to compare how soil state changes runoff response for the same storm.</li>
+            </ul>
+          </div>
+          <div class="proj-facts">
+            <div class="fact"><div class="k">Catchment area</div><div class="v">1,700 km²</div></div>
+            <div class="fact"><div class="k">Time of concentration</div><div class="v">≈ 11.3 hours</div></div>
+            <div class="fact"><div class="k">Tools</div><div class="proj-tags"><span class="tag">QGIS</span><span class="tag">SAGA-GIS</span><span class="tag">MATLAB</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project" id="proj-2">
+      <div class="project-head" onclick="toggleProject('proj-2')">
+        <div class="proj-num mono">02</div>
+        <div class="proj-title">
+          <h3>Geomorphic Flood Index for the Magra River</h3>
+          <div class="proj-sub">Flood-hazard mapping · 50 / 200 / 500-year return periods — Dec 2024</div>
+        </div>
+        <svg class="proj-spark" viewBox="0 0 150 40" preserveAspectRatio="none"><path d="M0 30 L20 28 L35 20 L50 22 L65 6 L80 14 L95 4 L110 18 L125 12 L150 26" stroke="#0E5C63" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="proj-toggle"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1V13M1 7H13" stroke="#0F2426" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-body-inner">
+          <div>
+            <p>Derived the Geomorphic Flood Index (GFI) for the Magra River from DEM-based flow direction, flow accumulation and channel-network layers, linking local channel geometry to flood-prone terrain without running a full 2D hydraulic model.</p>
+            <ul>
+              <li>Mapped flood-susceptible zones for 50-, 200- and 500-year return period events and compared their extents in QGIS to see how hazard footprint grows with event severity.</li>
+              <li>Used the comparison to flag where existing floodplain boundaries would be exceeded under rarer, more extreme events — information directly usable for land-use and defense planning.</li>
+            </ul>
+          </div>
+          <div class="proj-facts">
+            <div class="fact"><div class="k">Method</div><div class="v">GFI = ln(A<sub>r</sub><sup>n</sup>/H)</div></div>
+            <div class="fact"><div class="k">Scenarios compared</div><div class="v">Tr = 50, 200, 500 yr</div></div>
+            <div class="fact"><div class="k">Tools</div><div class="proj-tags"><span class="tag">MATLAB</span><span class="tag">QGIS</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="project" id="proj-3">
+      <div class="project-head" onclick="toggleProject('proj-3')">
+        <div class="proj-num mono">03</div>
+        <div class="proj-title">
+          <h3>Compound Flood Simulation — Havana Malecón, Hurricane Irma</h3>
+          <div class="proj-sub">Coupled Iber 2D–SWMM · dual urban drainage · Bachelor's thesis, 2017 event</div>
+        </div>
+        <svg class="proj-spark" viewBox="0 0 150 40" preserveAspectRatio="none"><path d="M0 36 L20 33 L40 20 L55 4 L65 2 L75 6 L90 20 L105 33 L120 36 L150 37" stroke="#0E5C63" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="proj-toggle"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1V13M1 7H13" stroke="#0F2426" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-body-inner">
+          <div>
+            <p>Simulated the compound flooding produced by Hurricane Irma (2017) along Havana's historic seawall (Malecón) — a 2.70 km² coastal district with 140,000+ inhabitants — where wave overtopping and stormwater runoff hit the same undersized drainage network at once.</p>
+            <ul>
+              <li>Built seven scenarios across pluvial-only, coastal-only and compound conditions, with and without the dual (surface + piped) drainage system, using a 25 cm LiDAR DEM and the city's 307-conduit stormwater network.</li>
+              <li>Coupled Iber 2D (surface hydraulics) with EPA SWMM v5.1 (307 conduits, 1,041 inlets, 302 manholes) via the Iber–SWMM beta model to capture how the two systems exchange flow during the storm.</li>
+              <li>Found flood depths are non-linear when hazards combine — compound scenarios don't equal the simple sum of the pluvial and coastal events — and quantified how much the drainage network mitigates peak depth (up to 30% at the worst-hit points).</li>
+            </ul>
+          </div>
+          <div class="proj-facts">
+            <div class="fact"><div class="k">Study area</div><div class="v">2.70 km², Centro Habana</div></div>
+            <div class="fact"><div class="k">Peak coastal water level</div><div class="v">2.25 m near San Lázaro</div></div>
+            <div class="fact"><div class="k">Drainage relief (Pt. 9)</div><div class="v">−1.14 m depth (−30%) with dual drainage</div></div>
+            <div class="fact"><div class="k">Tools</div><div class="proj-tags"><span class="tag">Iber 2D</span><span class="tag">SWMM v5.1</span><span class="tag">QGIS</span><span class="tag">AutoCAD</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Experience</h2>
+      <span class="idx mono">03 — Career</span>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date mono">2024</div>
+        <h3>Coastal Engineer — Sediment Transport &amp; Adaptation Measures</h3>
+        <div class="tl-org">Gamma Investments</div>
+        <ul>
+          <li>Simulated hydrodynamic processes and sediment transport under extreme meteorological conditions.</li>
+          <li>Assessed flow–structure interactions relevant to coastal and nearshore protection.</li>
+          <li>Designed nature-based adaptation measures to reduce erosion and flood impacts.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date mono">2023 – 2024</div>
+        <h3>Hydraulic Engineer — Drainage &amp; Water Systems</h3>
+        <div class="tl-org">ENPA</div>
+        <ul>
+          <li>Designed irrigation and drainage systems using hydraulic modeling tools.</li>
+          <li>Evaluated system performance under variable flow and extreme hydrological conditions.</li>
+          <li>Coordinated multidisciplinary teams for infrastructure implementation.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date mono">2022 – 2023</div>
+        <h3>Research Assistant — Urban &amp; Coastal Flood Modeling</h3>
+        <div class="tl-org">Hydraulic Research Center (CIH), CUJAE</div>
+        <ul>
+          <li>Developed urban flood models integrating rainfall, drainage networks and natural channels.</li>
+          <li>Applied Iber 2D to simulate flood extent, water depth and flow velocities during extreme events.</li>
+          <li>Designed and modeled urban drainage networks with SWMM, including rainfall–runoff processes.</li>
+          <li>Performed calibration, validation and sensitivity analysis against observed and field data.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Education</h2>
+      <span class="idx mono">04 — Background</span>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="tl-date mono">2024 – Present</div>
+        <h3>MSc, Engineering for Natural Risk Management</h3>
+        <div class="school">University of Genoa · taught in English</div>
+        <p>Coursework in hydrometeorological hazards, hazard modeling, geospatial analysis and coastal engineering, with technical training in QGIS, MATLAB and Python for DEM processing and risk quantification.</p>
+      </div>
+      <div class="edu-card">
+        <div class="tl-date mono">2017 – 2023</div>
+        <h3>BSc, Hydraulic Engineering</h3>
+        <div class="school">Technological University of Havana "José Antonio Echeverría"</div>
+        <p>Coursework in fluid mechanics, hydrology, hydrogeology, open-channel flow and hydraulic structures, computational hydraulics and water-resources management.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Skills</h2>
+      <span class="idx mono">05 — Toolkit</span>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h4>Hydrological &amp; hydraulic modeling</h4>
+        <div class="skill-row"><span class="name">SWMM</span><div class="level"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        <div class="skill-row"><span class="name">Iber 2D</span><div class="level"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        <div class="skill-row"><span class="name">MIKE 21</span><div class="level"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        <div class="skill-row"><span class="name">Calibration &amp; sensitivity analysis</span><div class="level"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+      </div>
+      <div class="skill-card">
+        <h4>Programming &amp; geospatial</h4>
+        <div class="skill-row"><span class="name">QGIS</span><div class="level"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        <div class="skill-row"><span class="name">Python</span><div class="level"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        <div class="skill-row"><span class="name">MATLAB</span><div class="level"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        <div class="skill-row"><span class="name">AutoCAD</span><div class="level"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+      </div>
+      <div class="skill-card">
+        <h4>Field &amp; analysis</h4>
+        <div class="skill-row"><span class="name">Topographic &amp; bathymetric surveying</span><div class="level"><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+        <div class="skill-row"><span class="name">Climate &amp; flood-risk analysis</span><div class="level"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        <div class="skill-row"><span class="name">Model–observation comparison</span><div class="level"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        <div class="skill-row"><span class="name">Remote sensing</span><div class="level"><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <svg class="contact-net" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice">
+        <g stroke="#ffffff" stroke-width="1.2" fill="none" stroke-linecap="round">
+          <path d="M1150 20 L1080 90 L1040 80 M1080 90 L1050 160 L1000 190 M1000 190 L960 240 L920 300"/>
+          <path d="M100 10 L140 70 L120 130 M140 70 L200 100 L230 160 M230 160 L210 220 L250 270"/>
+          <path d="M600 0 L620 60 L680 100 M620 60 L590 120 L610 180 M610 180 L650 230 L700 260"/>
+        </g>
+      </svg>
+      <div class="contact-inner">
+        <h2>Let's talk about hydrodynamic engineering roles in the Netherlands.</h2>
+        <p>I'm actively looking for opportunities in flood risk, coastal defense or water-system modeling — happy to share full project files, code or the underlying reports for any case study above.</p>
+        <div class="contact-links">
+          <a href="mailto:indiramendiondoindy@gmail.com">indiramendiondoindy@gmail.com</a>
+          <a href="tel:+393445969764">+39 344 596 9764</a>
+          <a href="https://www.linkedin.com/in/indira-mendiondo-af%C3%A1-0735001a8/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Indira Mendiondo Afá — Hydraulic Engineer · Built for applications in hydrodynamic engineering, NL</footer>
+
+<script>
+  function toggleProject(id){
+    var el = document.getElementById(id);
+    var body = el.querySelector('.proj-body');
+    var isOpen = el.classList.contains('open');
+    document.querySelectorAll('.project').forEach(function(p){
+      p.classList.remove('open');
+      p.querySelector('.proj-body').style.maxHeight = null;
+    });
+    if(!isOpen){
+      el.classList.add('open');
+      body.style.maxHeight = body.scrollHeight + 'px';
+    }
+  }
+  window.addEventListener('load', function(){
+    var openProj = document.querySelector('.project.open .proj-body');
+    if(openProj){ openProj.style.maxHeight = openProj.scrollHeight + 'px'; }
+  });
+  window.addEventListener('resize', function(){
+    var openProj = document.querySelector('.project.open .proj-body');
+    if(openProj){ openProj.style.maxHeight = openProj.scrollHeight + 'px'; }
+  });
+</script>
+
+</body>
+</html>
